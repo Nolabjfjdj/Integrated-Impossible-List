@@ -7,6 +7,10 @@
 using namespace geode::prelude;
 
 class $modify(ILLLevelCell, LevelCell) {
+    static void onModify(ModifyBase<ModifyDerive<ILLLevelCell, LevelCell>>& self) {
+        (void)self.setHookPriority("LevelCell::loadFromLevel", Priority::Early);
+    }
+
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
 
