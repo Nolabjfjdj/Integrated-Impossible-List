@@ -5,6 +5,10 @@
 using namespace geode::prelude;
 
 class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
+    static void onModify(ModifyBase<ModifyDerive<ILLLevelInfoLayer, LevelInfoLayer>>& self) {
+        (void)self.setHookPriority("LevelInfoLayer::init", Priority::Early);
+    }
+
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
