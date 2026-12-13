@@ -12,8 +12,27 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
-        if (level && level->m_levelID.value() == 12556 && m_difficultySprite) {
-            m_difficultySprite->updateDifficultyFrame(8, GJDifficultyName::Long);
+        if (level && m_difficultySprite) {
+            int customDifficulty = -1;
+            switch (level->m_levelID.value()) {
+                case 12556:
+                case 35809:
+                    customDifficulty = 8;
+                    break;
+                case 2346:
+                case 2172:
+                case 115640:
+                case 334:
+                    customDifficulty = 7;
+                    break;
+                case 91181952:
+                    customDifficulty = 6;
+                    break;
+            }
+
+            if (customDifficulty != -1) {
+                m_difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Long);
+            }
         }
 
         return true;
