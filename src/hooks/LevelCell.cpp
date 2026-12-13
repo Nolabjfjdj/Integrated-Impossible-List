@@ -20,16 +20,28 @@ class $modify(ILLLevelCell, LevelCell) {
         switch (level->m_levelID.value()) {
             case 12556:
             case 35809:
+            case 3543219:
                 customDifficulty = 8;
                 break;
             case 2346:
             case 2172:
             case 115640:
             case 334:
+            case 103412:
                 customDifficulty = 7;
                 break;
             case 91181952:
+            case 83583279:
                 customDifficulty = 3;
+                break;
+            case 174:
+            case 169:
+            case 308:
+            case 299:
+            case 7867:
+            case 828:
+            case 83284:
+                customDifficulty = 9;
                 break;
         }
 
