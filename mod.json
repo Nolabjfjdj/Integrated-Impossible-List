@@ -1,0 +1,41 @@
+{
+    "geode": "6.1.0",
+    "gd": {
+        "android": "2.2091",
+        "win": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
+    "version": "v0.1.0",
+    "id": "mrbanane415.integrated_impossible_list",
+    "name": "Integrated Impossible List",
+    "developer": "MRBanane415",
+    "description": "Integrated Impossible Levels List support for Geometry Dash.",
+    "resources": {
+        "sprites": [
+            "resources/*.png"
+        ]
+    },
+    "settings": {
+        "enable-rank": {
+            "name": "Enable ILL Ranking Text",
+            "description": "Display the ILL placement on level search results.",
+            "type": "bool",
+            "default": true
+        },
+        "white-rank": {
+            "name": "White ILL Ranking Text",
+            "description": "Display the ILL placement in white.",
+            "type": "bool",
+            "enable-if": "enable-rank",
+            "default": false
+        }
+    },
+    "dependencies": {
+        "geode.node-ids": ">=v1.9.0"
+    },
+    "links": {
+        "source": "https://github.com/Nolabjfjdj/Integrated-Impossible-List"
+    },
+    "tags": ["content", "enhancement", "interface", "online", "utility"]
+}
