@@ -10,7 +10,7 @@ class $modify(IDImpossibleListSearchLayer, LevelSearchLayer) {
         if (!LevelSearchLayer::init(searchType)) return false;
 
         auto impossibleListButtonSprite = CircleButtonSprite::createWithSprite("ID_demonBtn_001.png"_spr);
-        impossibleListButtonSprite->getTopNode()->setScale(0.3f);
+        impossibleListButtonSprite->getTopNode()->setScale(0.2f);
         impossibleListButtonSprite->setScale(0.8f);
 
         auto impossibleListButton = CCMenuItemSpriteExtra::create(
