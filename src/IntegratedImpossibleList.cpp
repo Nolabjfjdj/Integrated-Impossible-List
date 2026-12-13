@@ -1,4 +1,5 @@
 #include "IntegratedImpossibleList.hpp"
+#include <Geode/Geode.hpp>
 #include <jasmine/web.hpp>
 
 using namespace geode::prelude;
@@ -42,4 +43,13 @@ void IntegratedImpossibleList::loadILL(
             success();
         }
     );
+}
+
+
+static geode::async::TaskHolder<geode::utils::web::WebResponse> startupListener;
+
+$execute {
+    IntegratedImpossibleList::loadILL(startupListener, [] {}, [](int code) {
+        geode::log::warn("ILL preload failed ({})", code);
+    });
 }
