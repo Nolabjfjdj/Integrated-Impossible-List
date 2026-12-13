@@ -13,7 +13,7 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
         if (level && level->m_levelID.value() == 12556 && m_difficultySprite) {
-            m_difficultySprite->updateDifficultyFrame(7, GJDifficultyName::Long);
+            m_difficultySprite->updateDifficultyFrame(8, GJDifficultyName::Long);
         }
 
         return true;
