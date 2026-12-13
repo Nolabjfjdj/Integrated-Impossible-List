@@ -16,12 +16,29 @@ class $modify(ILLLevelCell, LevelCell) {
 
         if (!level || level->m_levelType == GJLevelType::Editor || !m_mainLayer) return;
 
-        if (level->m_levelID.value() == 12556) {
+        int customDifficulty = -1;
+        switch (level->m_levelID.value()) {
+            case 12556:
+            case 35809:
+                customDifficulty = 8;
+                break;
+            case 2346:
+            case 2172:
+            case 115640:
+            case 334:
+                customDifficulty = 7;
+                break;
+            case 91181952:
+                customDifficulty = 6;
+                break;
+        }
+
+        if (customDifficulty != -1) {
             auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
             if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
             if (difficultyContainer) {
                 if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
-                    difficultySprite->updateDifficultyFrame(8, GJDifficultyName::Short);
+                    difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
                 }
             }
         }
