@@ -1,5 +1,6 @@
 #include "../IntegratedImpossibleList.hpp"
 #include <Geode/binding/GJGameLevel.hpp>
+#include <Geode/binding/GJDifficultySprite.hpp>
 #include <Geode/modify/LevelCell.hpp>
 #include <Geode/loader/Mod.hpp>
 
@@ -11,20 +12,19 @@ class $modify(ILLLevelCell, LevelCell) {
 
         if (!level || level->m_levelType == GJLevelType::Editor || !m_mainLayer) return;
 
-        auto levelID = level->m_levelID.value();
-
-        if (levelID == 12556) {
-            auto difficultyLabel = CCLabelBMFont::create("Medium Demon", "chatFont.fnt");
-            difficultyLabel->setPosition({ 8.0f, 13.0f });
-            difficultyLabel->setAnchorPoint({ 0.0f, 0.0f });
-            difficultyLabel->setScale(m_compactView ? 0.32f : 0.42f);
-            difficultyLabel->setColor({ 255, 170, 70 });
-            difficultyLabel->setID("ill-custom-difficulty");
-            m_mainLayer->addChild(difficultyLabel);
+        if (level->m_levelID.value() == 12556) {
+            auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
+            if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
+            if (difficultyContainer) {
+                if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
+                    difficultySprite->updateDifficultyFrame(7, GJDifficultyName::Short);
+                }
+            }
         }
 
         if (!Mod::get()->getSettingValue<bool>("enable-rank")) return;
 
+        auto levelID = level->m_levelID.value();
         auto it = std::ranges::find(IntegratedImpossibleList::levels, levelID, &ILLLevel::id);
         if (it == IntegratedImpossibleList::levels.end()) return;
         if (m_mainLayer->getChildByID("ill-rank-label")) return;
