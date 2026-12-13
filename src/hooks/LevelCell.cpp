@@ -21,7 +21,7 @@ class $modify(ILLLevelCell, LevelCell) {
             if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
             if (difficultyContainer) {
                 if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
-                    difficultySprite->updateDifficultyFrame(7, GJDifficultyName::Short);
+                    difficultySprite->updateDifficultyFrame(8, GJDifficultyName::Short);
                 }
             }
         }
