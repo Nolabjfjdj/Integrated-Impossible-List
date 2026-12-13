@@ -38,7 +38,7 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
                 case 7867:
                 case 828:
                 case 83284:
-                    customDifficulty = 9;
+                    customDifficulty = 5;
                     break;
             }
 
