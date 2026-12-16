@@ -1,3 +1,4 @@
+#include <Geode/Bindings.hpp>
 #include <Geode/utils/web.hpp>
 
 struct ILLLevel {
