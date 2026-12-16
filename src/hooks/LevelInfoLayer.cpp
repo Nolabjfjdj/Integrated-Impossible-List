@@ -34,16 +34,10 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
 
     void applyCustomDifficulty(float) {
         if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(m_fields->levelID)) {
-            if (!m_difficultySprite) {
-                customSprite->removeFromParentAndCleanup(true);
-                return;
-            }
+            if (!m_difficultySprite) return;
 
             auto parent = m_difficultySprite->getParent();
-            if (!parent) {
-                customSprite->removeFromParentAndCleanup(true);
-                return;
-            }
+            if (!parent) return;
 
             if (auto oldSprite = parent->getChildByID("ill-custom-rate-icon")) {
                 oldSprite->removeFromParentAndCleanup(true);
