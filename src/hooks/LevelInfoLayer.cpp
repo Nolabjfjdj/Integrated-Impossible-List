@@ -76,7 +76,7 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
                     auto scaledHeight = customSize.height * customSprite->getScaleY();
                     label->setPosition({
                         customSprite->getPositionX(),
-                        customSprite->getPositionY() - scaledHeight * (1.0f - anchor.y) - 4.0f
+                        customSprite->getPositionY() - scaledHeight * (1.0f - anchor.y) + 2.0f
                     });
                     label->setID("ill-custom-rate-name");
                     label->setZOrder(customSprite->getZOrder());
