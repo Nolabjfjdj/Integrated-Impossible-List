@@ -25,10 +25,11 @@ class $modify(ILLLevelCell, LevelCell) {
                     oldCustomSprite->removeFromParentAndCleanup(true);
                 }
 
-                if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(levelID)) {
-                    auto originalSprite = difficultyContainer->getChildByID("difficulty-sprite");
-                    if (!originalSprite) originalSprite = difficultyContainer->getChildByID("difficulty-face");
+                auto originalSprite = difficultyContainer->getChildByID("difficulty-sprite");
+                if (!originalSprite) originalSprite = difficultyContainer->getChildByID("difficulty-face");
+                if (originalSprite) originalSprite->setVisible(true);
 
+                if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(levelID)) {
                     if (originalSprite) {
                         customSprite->setPosition(originalSprite->getPosition());
                         customSprite->setAnchorPoint(originalSprite->getAnchorPoint());
@@ -38,9 +39,6 @@ class $modify(ILLLevelCell, LevelCell) {
                         customSprite->setZOrder(originalSprite->getZOrder() + 1);
                         difficultyContainer->addChild(customSprite);
                         originalSprite->setVisible(false);
-                    } else {
-                        customSprite->cleanup();
-                        customSprite->release();
                     }
                 } else {
                     auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(levelID);
