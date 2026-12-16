@@ -1,12 +1,21 @@
 {
     "geode": "6.1.0",
-    "gd": {"android": "2.2091", "win": "2.2091", "mac": "2.2091", "ios": "2.2091"},
+    "gd": {
+        "android": "2.2091",
+        "win": "2.2091",
+        "mac": "2.2091",
+        "ios": "2.2091"
+    },
     "version": "v0.1.2",
     "id": "mrbanane415.integrated_impossible_list",
     "name": "Integrated Impossible List",
     "developer": "MRBanane415",
-    "description": "Integrated Impossible Levels List support for Geometry Dash.",
-    "resources": {"sprites": ["resources/*.png"]},
+    "description": "Integrated Impossible Levels List with custom demon difficulty icons from Grandpa Demon.",
+    "resources": {
+        "sprites": [
+            "resources/*.png"
+        ]
+    },
     "settings": {
         "enable-rank": {
             "name": "Enable ILL Ranking Text",
@@ -23,12 +32,22 @@
         },
         "show-custom-rates": {
             "name": "Show Custom Rates",
-            "description": "Display the custom difficulty rates added by this mod.",
+            "description": "Display custom difficulty rates and Grandpa Demon icons for selected levels.",
             "type": "bool",
             "default": true
         }
     },
-    "dependencies": {"geode.node-ids": ">=v1.9.0"},
-    "links": {"source": "https://github.com/Nolabjfjdj/Integrated-Impossible-List"},
-    "tags": ["content", "enhancement", "interface", "online", "utility"]
+    "dependencies": {
+        "geode.node-ids": ">=v1.9.0"
+    },
+    "links": {
+        "source": "https://github.com/Nolabjfjdj/Integrated-Impossible-List"
+    },
+    "tags": [
+        "content",
+        "enhancement",
+        "interface",
+        "online",
+        "utility"
+    ]
 }
