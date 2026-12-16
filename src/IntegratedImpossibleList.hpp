@@ -34,21 +34,42 @@ namespace IntegratedImpossibleList {
         }
     }
 
+    inline const char* getCustomRateName(int levelID) {
+        switch (levelID) {
+            case 10314379:
+            case 100856004:
+                return "Supreme Demon";
+
+            case 151825257:
+                return "Ultimate Demon";
+
+            case 95122145:
+                return "Infinite Demon";
+
+            case 125173505:
+            case 146615106:
+                return "Grandpa Demon";
+
+            default:
+                return nullptr;
+        }
+    }
+
     inline cocos2d::CCSprite* createCustomRateSprite(int levelID) {
         switch (levelID) {
             case 10314379:
             case 100856004:
-                return cocos2d::CCSprite::createWithSpriteFrameName("Supreme_Demon.png"_spr);
+                return cocos2d::CCSprite::create("Supreme_Demon.png"_spr);
 
             case 151825257:
-                return cocos2d::CCSprite::createWithSpriteFrameName("Ultimate_Demon.png"_spr);
+                return cocos2d::CCSprite::create("Ultimate_Demon.png"_spr);
 
             case 95122145:
-                return cocos2d::CCSprite::createWithSpriteFrameName("Infinite_Demon.png"_spr);
+                return cocos2d::CCSprite::create("Infinite_Demon.png"_spr);
 
             case 125173505:
             case 146615106:
-                return cocos2d::CCSprite::createWithSpriteFrameName("Grandpa_Demon.png"_spr);
+                return cocos2d::CCSprite::create("Grandpa_Demon.png"_spr);
 
             default:
                 return nullptr;
