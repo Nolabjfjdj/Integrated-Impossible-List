@@ -58,7 +58,7 @@ class $modify(ILLLevelCell, LevelCell) {
                             auto scaledHeight = customSize.height * customSprite->getScaleY();
                             demonLabel->setPosition({
                                 customSprite->getPositionX(),
-                                customSprite->getPositionY() - scaledHeight * (1.0f - anchor.y) - 1.0f
+                                customSprite->getPositionY() - scaledHeight * (1.0f - anchor.y) + 5.0f
                             });
                             demonLabel->setID("ill-custom-rate-demon-label");
                             demonLabel->setZOrder(customSprite->getZOrder());
