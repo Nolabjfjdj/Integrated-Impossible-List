@@ -1,10 +1,16 @@
+#include "../IntegratedImpossibleList.hpp"
 #include <Geode/binding/GJGameLevel.hpp>
 #include <Geode/binding/GJDifficultySprite.hpp>
+#include <Geode/loader/Mod.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 
 using namespace geode::prelude;
 
 class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
+    struct Fields {
+        int customDifficulty = -1;
+    };
+
     static void onModify(ModifyBase<ModifyDerive<ILLLevelInfoLayer, LevelInfoLayer>>& self) {
         (void)self.setHookPriority("LevelInfoLayer::init", Priority::Early);
     }
@@ -12,41 +18,20 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
     bool init(GJGameLevel* level, bool challenge) {
         if (!LevelInfoLayer::init(level, challenge)) return false;
 
-        if (level && m_difficultySprite) {
-            int customDifficulty = -1;
-            switch (level->m_levelID.value()) {
-                case 12556:
-                case 35809:
-                case 3543219:
-                    customDifficulty = 8;
-                    break;
-                case 2346:
-                case 2172:
-                case 115640:
-                case 334:
-                case 103412:
-                    customDifficulty = 7;
-                    break;
-                case 91181952:
-                case 83583279:
-                    customDifficulty = 3;
-                    break;
-                case 174:
-                case 169:
-                case 308:
-                case 299:
-                case 7867:
-                case 828:
-                case 83284:
-                    customDifficulty = 5;
-                    break;
-            }
+        if (m_starsIcon) m_starsIcon->setPositionY(m_starsIcon->getPositionY() - 3.0f);
+        if (m_starsLabel) m_starsLabel->setPositionY(m_starsLabel->getPositionY() - 3.0f);
 
-            if (customDifficulty != -1) {
-                m_difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Long);
+        if (level && Mod::get()->getSettingValue<bool>("show-custom-rates")) {
+            m_fields->customDifficulty = IntegratedImpossibleList::getCustomDifficulty(level->m_levelID.value());
+            if (m_fields->customDifficulty != -1) {
+                scheduleOnce(schedule_selector(ILLLevelInfoLayer::applyCustomDifficulty), 0.0f);
             }
         }
-
         return true;
+    }
+
+    void applyCustomDifficulty(float) {
+        if (m_fields->customDifficulty == -1 || !m_difficultySprite) return;
+        m_difficultySprite->updateDifficultyFrame(m_fields->customDifficulty, GJDifficultyName::Long);
     }
 };
