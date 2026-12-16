@@ -16,13 +16,38 @@ class $modify(ILLLevelCell, LevelCell) {
         if (!level || level->m_levelType == GJLevelType::Editor || !m_mainLayer) return;
 
         if (Mod::get()->getSettingValue<bool>("show-custom-rates")) {
-            auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(level->m_levelID.value());
-            if (customDifficulty != -1) {
-                auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
-                if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
-                if (difficultyContainer) {
-                    if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
-                        difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
+            auto levelID = level->m_levelID.value();
+            auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
+            if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
+
+            if (difficultyContainer) {
+                if (auto oldCustomSprite = difficultyContainer->getChildByID("ill-custom-rate-icon")) {
+                    oldCustomSprite->removeFromParentAndCleanup(true);
+                }
+
+                if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(levelID)) {
+                    auto originalSprite = difficultyContainer->getChildByID("difficulty-sprite");
+                    if (!originalSprite) originalSprite = difficultyContainer->getChildByID("difficulty-face");
+
+                    if (originalSprite) {
+                        customSprite->setPosition(originalSprite->getPosition());
+                        customSprite->setAnchorPoint(originalSprite->getAnchorPoint());
+                        customSprite->setScale(originalSprite->getScale());
+                        customSprite->setRotation(originalSprite->getRotation());
+                        customSprite->setID("ill-custom-rate-icon");
+                        customSprite->setZOrder(originalSprite->getZOrder() + 1);
+                        difficultyContainer->addChild(customSprite);
+                        originalSprite->setVisible(false);
+                    } else {
+                        customSprite->cleanup();
+                        customSprite->release();
+                    }
+                } else {
+                    auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(levelID);
+                    if (customDifficulty != -1) {
+                        if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
+                            difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
+                        }
                     }
                 }
             }
