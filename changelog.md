@@ -4,8 +4,8 @@
 - Added an option to show or hide custom difficulty rates.
 - Applied custom rates after the level information layer finishes initializing.
 - Adjusted the stars display to avoid overlapping the difficulty text.
-- Added Grandpa Demon custom icons for Supreme Demon, Infinite Demon and Grandpa Demon levels.
-- Credited the Grandpa Demon project as the source of the additional demon difficulties and icons.
+- Added Supreme Demon, Infinite Demon and Grandpa Demon custom icons based on Grandpa Demon by ItzKiba.
+- Added the requested level ID assignments for the new custom demon difficulties.
 
 ## v0.1.1
 - Fixed the ILL button size and appearance.
