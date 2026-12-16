@@ -13,50 +13,22 @@ class $modify(ILLLevelCell, LevelCell) {
 
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
-
         if (!level || level->m_levelType == GJLevelType::Editor || !m_mainLayer) return;
 
-        int customDifficulty = -1;
-        switch (level->m_levelID.value()) {
-            case 12556:
-            case 35809:
-            case 3543219:
-                customDifficulty = 8;
-                break;
-            case 2346:
-            case 2172:
-            case 115640:
-            case 334:
-            case 103412:
-                customDifficulty = 7;
-                break;
-            case 91181952:
-            case 83583279:
-                customDifficulty = 3;
-                break;
-            case 174:
-            case 169:
-            case 308:
-            case 299:
-            case 7867:
-            case 828:
-            case 83284:
-                customDifficulty = 5;
-                break;
-        }
-
-        if (customDifficulty != -1) {
-            auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
-            if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
-            if (difficultyContainer) {
-                if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
-                    difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
+        if (Mod::get()->getSettingValue<bool>("show-custom-rates")) {
+            auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(level->m_levelID.value());
+            if (customDifficulty != -1) {
+                auto difficultyContainer = m_mainLayer->getChildByID("difficulty-container");
+                if (!difficultyContainer) difficultyContainer = m_mainLayer->getChildByID("grd-demon-icon-layer");
+                if (difficultyContainer) {
+                    if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
+                        difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
+                    }
                 }
             }
         }
 
         if (!Mod::get()->getSettingValue<bool>("enable-rank")) return;
-
         auto levelID = level->m_levelID.value();
         auto it = std::ranges::find(IntegratedImpossibleList::levels, levelID, &ILLLevel::id);
         if (it == IntegratedImpossibleList::levels.end()) return;
