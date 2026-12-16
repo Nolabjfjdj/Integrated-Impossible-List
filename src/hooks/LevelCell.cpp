@@ -27,23 +27,28 @@ class $modify(ILLLevelCell, LevelCell) {
 
                 auto originalSprite = difficultyContainer->getChildByID("difficulty-sprite");
                 if (!originalSprite) originalSprite = difficultyContainer->getChildByID("difficulty-face");
-                if (originalSprite) originalSprite->setVisible(true);
 
-                if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(levelID)) {
-                    if (originalSprite) {
+                if (originalSprite) {
+                    originalSprite->setVisible(true);
+                    if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(levelID)) {
+                        auto originalSize = originalSprite->getContentSize();
+                        auto customSize = customSprite->getContentSize();
                         customSprite->setPosition(originalSprite->getPosition());
                         customSprite->setAnchorPoint(originalSprite->getAnchorPoint());
-                        customSprite->setScale(originalSprite->getScale());
                         customSprite->setRotation(originalSprite->getRotation());
+                        if (originalSize.width > 0 && customSize.width > 0) {
+                            customSprite->setScaleX(originalSprite->getScaleX() * originalSize.width / customSize.width);
+                        }
+                        if (originalSize.height > 0 && customSize.height > 0) {
+                            customSprite->setScaleY(originalSprite->getScaleY() * originalSize.height / customSize.height);
+                        }
                         customSprite->setID("ill-custom-rate-icon");
                         customSprite->setZOrder(originalSprite->getZOrder() + 1);
                         difficultyContainer->addChild(customSprite);
                         originalSprite->setVisible(false);
-                    }
-                } else {
-                    auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(levelID);
-                    if (customDifficulty != -1) {
-                        if (auto difficultySprite = static_cast<GJDifficultySprite*>(difficultyContainer->getChildByID("difficulty-sprite"))) {
+                    } else if (auto difficultySprite = typeinfo_cast<GJDifficultySprite*>(originalSprite)) {
+                        auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(levelID);
+                        if (customDifficulty != -1) {
                             difficultySprite->updateDifficultyFrame(customDifficulty, GJDifficultyName::Short);
                         }
                     }
