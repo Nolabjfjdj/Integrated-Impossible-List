@@ -15,8 +15,10 @@ namespace IntegratedImpossibleList {
         switch (levelID) {
             case 10314379:
             case 100856004:
-            case 151825257:
                 return "Supreme_Demon.png";
+
+            case 151825257:
+                return "Ultimate_Demon.png";
 
             case 95122145:
                 return "Infinite_Demon.png";
@@ -34,10 +36,13 @@ namespace IntegratedImpossibleList {
         auto spriteName = getCustomRateSpriteName(levelID);
         if (!spriteName) return nullptr;
 
-        if (levelID == 10314379 || levelID == 100856004 || levelID == 151825257) {
+        if (levelID == 10314379 || levelID == 100856004) {
             return CCSprite::createWithSpriteFrameName("Supreme_Demon.png"_spr);
         }
-        if (levelID == 95122145) {
+        if (levelID == 151825257) {
+            return CCSprite::createWithSpriteFrameName("Ultimate_Demon.png"_spr);
+        }
+        if (levelID == 95122145)
             return CCSprite::createWithSpriteFrameName("Infinite_Demon.png"_spr);
         }
         if (levelID == 125173505 || levelID == 146615106) {
