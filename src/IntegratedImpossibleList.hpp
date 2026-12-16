@@ -10,6 +10,41 @@ namespace IntegratedImpossibleList {
     extern std::vector<ILLLevel> levels;
     extern bool loaded;
 
+    inline const char* getCustomRateSpriteName(int levelID) {
+        switch (levelID) {
+            case 10314379:
+            case 100856004:
+            case 151825257:
+                return "Supreme_Demon.png";
+
+            case 95122145:
+                return "Infinite_Demon.png";
+
+            case 125173505:
+            case 146615106:
+                return "Grandpa_Demon.png";
+
+            default:
+                return nullptr;
+        }
+    }
+
+    inline CCSprite* createCustomRateSprite(int levelID) {
+        auto spriteName = getCustomRateSpriteName(levelID);
+        if (!spriteName) return nullptr;
+
+        if (levelID == 10314379 || levelID == 100856004 || levelID == 151825257) {
+            return CCSprite::createWithSpriteFrameName("Supreme_Demon.png"_spr);
+        }
+        if (levelID == 95122145) {
+            return CCSprite::createWithSpriteFrameName("Infinite_Demon.png"_spr);
+        }
+        if (levelID == 125173505 || levelID == 146615106) {
+            return CCSprite::createWithSpriteFrameName("Grandpa_Demon.png"_spr);
+        }
+        return nullptr;
+    }
+
     inline int getCustomDifficulty(int levelID) {
         switch (levelID) {
             case 12556:
