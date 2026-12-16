@@ -42,6 +42,9 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
             if (auto oldSprite = parent->getChildByID("ill-custom-rate-icon")) {
                 oldSprite->removeFromParentAndCleanup(true);
             }
+            if (auto oldLabel = parent->getChildByID("ill-custom-rate-name")) {
+                oldLabel->removeFromParentAndCleanup(true);
+            }
 
             auto originalSize = m_difficultySprite->getContentSize();
             auto customSize = customSprite->getContentSize();
@@ -58,6 +61,28 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
             customSprite->setZOrder(m_difficultySprite->getZOrder() + 1);
             parent->addChild(customSprite);
             m_difficultySprite->setVisible(false);
+
+            if (auto rateName = IntegratedImpossibleList::getCustomRateName(m_fields->levelID)) {
+                std::string twoLineName = rateName;
+                auto split = twoLineName.find(' ');
+                if (split != std::string::npos) {
+                    twoLineName.replace(split, 1, "\n");
+                }
+                auto label = CCLabelBMFont::create(twoLineName.c_str(), "bigFont.fnt");
+                if (label) {
+                    label->setScale(0.35f);
+                    label->setAnchorPoint({ 0.5f, 1.0f });
+                    auto anchor = customSprite->getAnchorPoint();
+                    auto scaledHeight = customSize.height * customSprite->getScaleY();
+                    label->setPosition({
+                        customSprite->getPositionX(),
+                        customSprite->getPositionY() - scaledHeight * (1.0f - anchor.y) - 4.0f
+                    });
+                    label->setID("ill-custom-rate-name");
+                    label->setZOrder(customSprite->getZOrder());
+                    parent->addChild(label);
+                }
+            }
             return;
         }
 
