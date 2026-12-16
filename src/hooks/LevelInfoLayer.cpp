@@ -33,9 +33,9 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
     }
 
     void applyCustomDifficulty(float) {
-        if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(m_fields->levelID)) {
-            if (!m_difficultySprite) return;
+        if (!m_difficultySprite) return;
 
+        if (auto customSprite = IntegratedImpossibleList::createCustomRateSprite(m_fields->levelID)) {
             auto parent = m_difficultySprite->getParent();
             if (!parent) return;
 
@@ -43,10 +43,17 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
                 oldSprite->removeFromParentAndCleanup(true);
             }
 
+            auto originalSize = m_difficultySprite->getContentSize();
+            auto customSize = customSprite->getContentSize();
             customSprite->setPosition(m_difficultySprite->getPosition());
             customSprite->setAnchorPoint(m_difficultySprite->getAnchorPoint());
-            customSprite->setScale(m_difficultySprite->getScale());
             customSprite->setRotation(m_difficultySprite->getRotation());
+            if (originalSize.width > 0 && customSize.width > 0) {
+                customSprite->setScaleX(m_difficultySprite->getScaleX() * originalSize.width / customSize.width);
+            }
+            if (originalSize.height > 0 && customSize.height > 0) {
+                customSprite->setScaleY(m_difficultySprite->getScaleY() * originalSize.height / customSize.height);
+            }
             customSprite->setID("ill-custom-rate-icon");
             customSprite->setZOrder(m_difficultySprite->getZOrder() + 1);
             parent->addChild(customSprite);
@@ -54,7 +61,8 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
             return;
         }
 
-        if (m_fields->customDifficulty == -1 || !m_difficultySprite) return;
+        if (m_fields->customDifficulty == -1) return;
+        m_difficultySprite->setVisible(true);
         m_difficultySprite->updateDifficultyFrame(m_fields->customDifficulty, GJDifficultyName::Long);
     }
 };
