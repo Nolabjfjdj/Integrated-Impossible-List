@@ -24,6 +24,9 @@ class $modify(ILLLevelCell, LevelCell) {
                 if (auto oldCustomSprite = difficultyContainer->getChildByID("ill-custom-rate-icon")) {
                     oldCustomSprite->removeFromParentAndCleanup(true);
                 }
+                if (auto oldDemonLabel = difficultyContainer->getChildByID("ill-custom-rate-demon-label")) {
+                    oldDemonLabel->removeFromParentAndCleanup(true);
+                }
 
                 auto originalSprite = difficultyContainer->getChildByID("difficulty-sprite");
                 if (!originalSprite) originalSprite = difficultyContainer->getChildByID("difficulty-face");
@@ -37,15 +40,28 @@ class $modify(ILLLevelCell, LevelCell) {
                         customSprite->setAnchorPoint(originalSprite->getAnchorPoint());
                         customSprite->setRotation(originalSprite->getRotation());
                         if (originalSize.width > 0 && customSize.width > 0) {
-                            customSprite->setScaleX(originalSprite->getScaleX() * originalSize.width / customSize.width);
+                            customSprite->setScaleX(originalSprite->getScaleX() * originalSize.width / customSize.width * 1.5f);
                         }
                         if (originalSize.height > 0 && customSize.height > 0) {
-                            customSprite->setScaleY(originalSprite->getScaleY() * originalSize.height / customSize.height);
+                            customSprite->setScaleY(originalSprite->getScaleY() * originalSize.height / customSize.height * 1.5f);
                         }
                         customSprite->setID("ill-custom-rate-icon");
                         customSprite->setZOrder(originalSprite->getZOrder() + 1);
                         difficultyContainer->addChild(customSprite);
                         originalSprite->setVisible(false);
+
+                        auto demonLabel = CCLabelBMFont::create("Demon", "bigFont.fnt");
+                        if (demonLabel) {
+                            demonLabel->setScale(0.35f);
+                            demonLabel->setAnchorPoint({ 0.5f, 1.0f });
+                            demonLabel->setPosition({
+                                originalSprite->getPositionX(),
+                                originalSprite->getPositionY() - originalSize.height * originalSprite->getScaleY() * 0.75f - 2.0f
+                            });
+                            demonLabel->setID("ill-custom-rate-demon-label");
+                            demonLabel->setZOrder(customSprite->getZOrder());
+                            difficultyContainer->addChild(demonLabel);
+                        }
                     } else if (auto difficultySprite = typeinfo_cast<GJDifficultySprite*>(originalSprite)) {
                         auto customDifficulty = IntegratedImpossibleList::getCustomDifficulty(levelID);
                         if (customDifficulty != -1) {
