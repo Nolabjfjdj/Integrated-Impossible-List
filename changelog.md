@@ -1,5 +1,9 @@
 # Integrated Impossible List Changelog
 
+## v0.1.3
+- Fixed custom demon icons displaying as pink squares by loading standalone mod sprites correctly.
+- Added the custom demon difficulty names below their icons in the level information screen only.
+
 ## v0.1.2
 - Added an option to show or hide custom difficulty rates.
 - Applied custom rates after the level information layer finishes initializing.
