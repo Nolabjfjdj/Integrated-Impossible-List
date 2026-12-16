@@ -1,21 +1,12 @@
 {
     "geode": "6.1.0",
-    "gd": {
-        "android": "2.2091",
-        "win": "2.2091",
-        "mac": "2.2091",
-        "ios": "2.2091"
-    },
-    "version": "v0.1.1",
+    "gd": {"android": "2.2091", "win": "2.2091", "mac": "2.2091", "ios": "2.2091"},
+    "version": "v0.1.2",
     "id": "mrbanane415.integrated_impossible_list",
     "name": "Integrated Impossible List",
     "developer": "MRBanane415",
     "description": "Integrated Impossible Levels List support for Geometry Dash.",
-    "resources": {
-        "sprites": [
-            "resources/*.png"
-        ]
-    },
+    "resources": {"sprites": ["resources/*.png"]},
     "settings": {
         "enable-rank": {
             "name": "Enable ILL Ranking Text",
@@ -29,13 +20,15 @@
             "type": "bool",
             "enable-if": "enable-rank",
             "default": false
+        },
+        "show-custom-rates": {
+            "name": "Show Custom Rates",
+            "description": "Display the custom difficulty rates added by this mod.",
+            "type": "bool",
+            "default": true
         }
     },
-    "dependencies": {
-        "geode.node-ids": ">=v1.9.0"
-    },
-    "links": {
-        "source": "https://github.com/Nolabjfjdj/Integrated-Impossible-List"
-    },
+    "dependencies": {"geode.node-ids": ">=v1.9.0"},
+    "links": {"source": "https://github.com/Nolabjfjdj/Integrated-Impossible-List"},
     "tags": ["content", "enhancement", "interface", "online", "utility"]
 }
