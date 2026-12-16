@@ -42,9 +42,6 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
             if (auto oldSprite = parent->getChildByID("ill-custom-rate-icon")) {
                 oldSprite->removeFromParentAndCleanup(true);
             }
-            if (auto oldLabel = parent->getChildByID("ill-custom-rate-name")) {
-                oldLabel->removeFromParentAndCleanup(true);
-            }
 
             auto originalSize = m_difficultySprite->getContentSize();
             auto customSize = customSprite->getContentSize();
@@ -52,30 +49,15 @@ class $modify(ILLLevelInfoLayer, LevelInfoLayer) {
             customSprite->setAnchorPoint(m_difficultySprite->getAnchorPoint());
             customSprite->setRotation(m_difficultySprite->getRotation());
             if (originalSize.width > 0 && customSize.width > 0) {
-                customSprite->setScaleX(m_difficultySprite->getScaleX() * originalSize.width / customSize.width);
+                customSprite->setScaleX(m_difficultySprite->getScaleX() * originalSize.width / customSize.width * 1.5f);
             }
             if (originalSize.height > 0 && customSize.height > 0) {
-                customSprite->setScaleY(m_difficultySprite->getScaleY() * originalSize.height / customSize.height);
+                customSprite->setScaleY(m_difficultySprite->getScaleY() * originalSize.height / customSize.height * 1.5f);
             }
             customSprite->setID("ill-custom-rate-icon");
             customSprite->setZOrder(m_difficultySprite->getZOrder() + 1);
             parent->addChild(customSprite);
             m_difficultySprite->setVisible(false);
-
-            if (auto rateName = IntegratedImpossibleList::getCustomRateName(m_fields->levelID)) {
-                auto label = CCLabelBMFont::create(rateName, "bigFont.fnt");
-                if (label) {
-                    label->setScale(0.35f);
-                    label->setAnchorPoint({ 0.5f, 1.0f });
-                    label->setPosition({
-                        m_difficultySprite->getPositionX(),
-                        m_difficultySprite->getPositionY() - originalSize.height * m_difficultySprite->getScaleY() * 0.5f - 4.0f
-                    });
-                    label->setID("ill-custom-rate-name");
-                    label->setZOrder(customSprite->getZOrder());
-                    parent->addChild(label);
-                }
-            }
             return;
         }
 
