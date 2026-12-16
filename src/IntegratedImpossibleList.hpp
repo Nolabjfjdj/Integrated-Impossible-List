@@ -1,4 +1,4 @@
-#include <Geode/Bindings.hpp>
+#include <Geode/Geode.hpp>
 #include <Geode/utils/web.hpp>
 
 struct ILLLevel {
@@ -8,6 +8,8 @@ struct ILLLevel {
 };
 
 namespace IntegratedImpossibleList {
+    using namespace geode::prelude;
+
     extern std::vector<ILLLevel> levels;
     extern bool loaded;
 
@@ -32,23 +34,25 @@ namespace IntegratedImpossibleList {
         }
     }
 
-    inline CCSprite* createCustomRateSprite(int levelID) {
-        auto spriteName = getCustomRateSpriteName(levelID);
-        if (!spriteName) return nullptr;
+    inline cocos2d::CCSprite* createCustomRateSprite(int levelID) {
+        switch (levelID) {
+            case 10314379:
+            case 100856004:
+                return cocos2d::CCSprite::createWithSpriteFrameName("Supreme_Demon.png"_spr);
 
-        if (levelID == 10314379 || levelID == 100856004) {
-            return CCSprite::createWithSpriteFrameName("Supreme_Demon.png"_spr);
+            case 151825257:
+                return cocos2d::CCSprite::createWithSpriteFrameName("Ultimate_Demon.png"_spr);
+
+            case 95122145:
+                return cocos2d::CCSprite::createWithSpriteFrameName("Infinite_Demon.png"_spr);
+
+            case 125173505:
+            case 146615106:
+                return cocos2d::CCSprite::createWithSpriteFrameName("Grandpa_Demon.png"_spr);
+
+            default:
+                return nullptr;
         }
-        if (levelID == 151825257) {
-            return CCSprite::createWithSpriteFrameName("Ultimate_Demon.png"_spr);
-        }
-        if (levelID == 95122145)
-            return CCSprite::createWithSpriteFrameName("Infinite_Demon.png"_spr);
-        }
-        if (levelID == 125173505 || levelID == 146615106) {
-            return CCSprite::createWithSpriteFrameName("Grandpa_Demon.png"_spr);
-        }
-        return nullptr;
     }
 
     inline int getCustomDifficulty(int levelID) {
